@@ -1,0 +1,402 @@
+<title>Guía QAE semana 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study guide for one student, calm and exact
+   IDEA a scientific plate: figure first, text annotating it, like a physics textbook plate
+   PICTURE live QPE histogram for amplitude estimation: sliders a and m, peaks at y≈Mθ/π
+   COLOUR white ground, ink #10131a, carmine for the estimate, prussian for structure
+   TYPE Literata display + Literata text, math in Noto Sans Math via MathML
+   LAYOUT title + one-line thesis across the top, histogram full width with figures beside; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--soft:light-dark(#4a5060,#a4abba);--rule:light-dark(#dfe2e8,#2a303b);--panel:light-dark(#f5f7fa,#161b23);--red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#6fb0f0);--blue2:light-dark(#d9e6f2,#1d3550);--red2:light-dark(#f7dcdd,#4a1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip;margin:0}
+math{font-family:"Noto Sans Math","Cambria Math","STIX Two Math",serif;font-size:1.05em}
+math[display=block]{margin:.8em 0;overflow-x:auto;overflow-y:hidden;padding-block:4px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:0 0 14px}
+h2{font-size:clamp(25px,3vw,32px);line-height:1.12;letter-spacing:-.015em;font-weight:700;margin:0 0 14px}
+h3{font-size:20px;line-height:1.25;margin:26px 0 8px;font-weight:600}
+p{margin:0 0 14px;max-width:70ch}
+.lede{font-size:19px;max-width:62ch;color:var(--ink)}
+.soft{color:var(--soft)}
+.top{border-bottom:1px solid var(--rule)}
+.plate{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;margin-top:22px;align-items:stretch}
+.fig{position:relative;min-height:360px;border:1px solid var(--rule);border-radius:6px;background:var(--panel)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font:13px Literata,serif;fill:var(--soft)}
+.side{display:flex;flex-direction:column;gap:14px}
+.ctl label{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.nums{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px;border-top:1px solid var(--rule);padding-top:12px}
+.nums b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.nums .big{font-size:26px;color:var(--red)}
+.cap{font-size:14px;color:var(--soft);margin-top:10px;max-width:none}
+.sec{border-bottom:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 18px}
+.box p:last-child{margin:0}
+.key{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:18px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+.ok{color:var(--blue);font-weight:600;white-space:nowrap}
+.sg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.sg div{border:1.5px solid var(--blue);border-radius:6px;padding:8px 12px;font-size:15px;background:var(--blue2)}
+.sg span{color:var(--soft);font-size:14px}
+.sg .r{border-color:var(--red);background:var(--red2)}
+ol,ul{padding-left:1.3em;max-width:70ch}
+li{margin-bottom:6px}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.circ svg text{stroke:var(--bg);font-size:14px;fill:var(--ink)}
+.circ{min-width:0}
+.circ svg{display:block;min-width:600px;width:100%;height:auto}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:6px}
+.toc a{color:var(--blue)}
+@media(max-width:900px){.plate,.two{grid-template-columns:minmax(0,1fr)}.two{gap:12px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.lede{font-size:17px}body{font-size:16px}}
+</style>
+
+<header class="band top"><div class="wrap">
+<h1>QAE es QPE sobre una rotación: por eso le gana a Monte Carlo</h1>
+<p class="lede">Guía de la semana 1 para replicar Miao, Jin y Sone (arXiv:2607.10772). La idea central cabe en una línea: el operador de Grover es una rotación de espín, \(Q=-e^{-i\,2\theta\,\sigma_y}\) (con la convención del paper). QPE mide su ángulo con error \(\sim 1/M\), mientras que Monte Carlo lo estima con error \(\sim 1/\sqrt N\).</p>
+<nav class="toc"><a href="#nivel">0 · Qué puedes entender</a><a href="#sg">1 · Stern–Gerlach y Pauli</a><a href="#iones">2 · Trampas de iones</a><a href="#mc">3 · Monte Carlo</a><a href="#qpe">4 · QPE</a><a href="#qae">5 · QAE</a><a href="#limites">6 · Límites</a><a href="#semana">7 · Semana 1</a></nav>
+
+<div class="plate">
+ <div class="fig" id="fig" aria-label="Histograma de resultados de QPE para estimación de amplitud"></div>
+ <div class="side">
+  <div class="ctl"><label for="ia">Amplitud real <span>a = <output id="oa">0.30</output></span></label><input id="ia" type="range" min="0.01" max="0.99" step="0.01" value="0.30"></div>
+  <div class="ctl"><label for="im">Qubits de conteo <span>m = <output id="om">5</output></span></label><input id="im" type="range" min="2" max="7" step="1" value="5"></div>
+  <div class="nums">
+   <span>Estimación \(\tilde a=\sin^2(\pi|y/M-\tfrac12|)\)</span><b class="big" id="nEst">–</b>
+   <span>Error \(|\tilde a-a|\)</span><b id="nErr">–</b>
+   <span>Probabilidad de ese resultado</span><b id="nP">–</b>
+   <span>Llamadas al oráculo \(M-1\)</span><b id="nM">–</b>
+   <span>Error QAE (cota teórica)</span><b id="nB">–</b>
+   <span>Error Monte Carlo con \(N=M-1\)</span><b id="nMC">–</b>
+  </div>
+ </div>
+</div>
+<p class="cap">Distribución exacta de QPE aplicada al operador de Grover de un qubit, con \(A=R_y(2\theta)\) y \(a=\sin^2\theta\). Aparecen dos picos, en \(y\approx M(\tfrac12-\theta/\pi)\) y en \(M(\tfrac12+\theta/\pi)\), porque con la convención del paper \(Q\) tiene autovalores \(-e^{\pm 2i\theta}\). Ambos dan el mismo \(\tilde a\). Sube \(m\) y verás que el error cae como \(1/M\), más rápido que el \(1/\sqrt N\) de Monte Carlo.</p>
+</div></header>
+
+<section class="band sec" id="nivel"><div class="wrap two">
+<div>
+<h2>0 · Con Pauli y compuertas ya puedes entender todo el núcleo del paper</h2>
+<p>Todo el algoritmo cabe en matrices de \(2\times 2\). La ruta es una cadena donde cada paso usa solo el anterior:</p>
+<p><b>Pauli</b> → <b>rotaciones</b> \(R_n(\phi)=e^{-i\phi\,\hat n\cdot\vec\sigma/2}\) → <b>reflexiones</b> (dos reflexiones forman una rotación) → <b>Grover = rotación</b> → <b>autovalores</b> \(e^{\pm i\,2\theta}\) → <b>QPE</b> lee esa fase → <b>QAE</b> convierte la fase en probabilidad.</p>
+<p>Lo único que conviene tomar como "caja negra" esta semana es la transformada cuántica de Fourier (QFT) por dentro: basta con saber <i>qué hace</i>, que es convertir una fase que gira en un número binario.</p>
+</div>
+<div class="scroll"><table>
+<tr><th>Concepto</th><th>Qué necesitas</th><th>¿En una semana?</th></tr>
+<tr><td>Spin, Pauli, compuertas</td><td>Lo que ya sabes</td><td class="ok">Sí, ya lo tienes</td></tr>
+<tr><td>Grover como rotación</td><td>Álgebra \(2\times2\), anticonmutación</td><td class="ok">Sí</td></tr>
+<tr><td>QPE</td><td>Kickback de fase, números binarios</td><td class="ok">Sí</td></tr>
+<tr><td>QFT por dentro</td><td>Raíces de la unidad</td><td>Basta con la idea</td></tr>
+<tr><td>Cargar una distribución en qubits</td><td>Rotaciones controladas</td><td>Sí, para 2 o 3 qubits</td></tr>
+<tr><td>Datos nucleares (\(\sigma_\gamma(E)\) del U-238)</td><td>Tablas como ENDF</td><td>Usa los del paper</td></tr>
+</table></div>
+</div></section>
+
+<section class="band sec" id="sg"><div class="wrap two">
+<div>
+<h2>1 · Stern–Gerlach obliga a describir el spin con matrices que no conmutan</h2>
+<p><b>El experimento (1922).</b> Un haz de átomos de plata pasa por un imán con campo <i>inhomogéneo</i>. Cada átomo tiene un momento magnético \(\vec\mu\) (del electrón desapareado 5s) y siente una fuerza \(F_z\approx \mu_z\,\partial B_z/\partial z\). Clásicamente \(\mu_z\) toma cualquier valor entre \(-|\mu|\) y \(+|\mu|\), así que se esperaba una mancha continua. Se vieron <b>dos manchas</b>: \(\mu_z\) solo toma dos valores. Es una medición con dos resultados, igual que un qubit.</p>
+<p><b>El experimento en cadena</b> es el que obliga a usar matrices:</p>
+<div class="sg"><div>SG \(z\)</div><span>se queda \(+z\) →</span><div>SG \(x\)</div><span>se queda \(+x\) →</span><div class="r">SG \(z\)</div><span>→ 50 % \(+z\), 50 % \(-z\)</span></div>
+<p>Medir \(x\) "borra" lo que sabíamos de \(z\). El orden de las mediciones importa, así que los observables no pueden ser números: tienen que ser operadores que <b>no conmutan</b>.</p>
+</div>
+<div>
+<h3>De ahí salen las matrices de Pauli</h3>
+<p>Llama \(|0\rangle=|{\uparrow_z}\rangle\) y \(|1\rangle=|{\downarrow_z}\rangle\). Medir \(z\) da \(\pm\hbar/2\), y eso fija \(S_z=\tfrac{\hbar}{2}\sigma_z\) con \(\sigma_z=\mathrm{diag}(1,-1)\). Los estados \(\pm x\) deben tener probabilidad \(1/2\) en la base \(z\), así que \(|{\pm x}\rangle=(|0\rangle\pm|1\rangle)/\sqrt2\). La matriz con esos autovectores y autovalores \(\pm1\) es</p>
+\[\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad \sigma_y=\begin{pmatrix}0&-i\\ i&0\end{pmatrix},\quad \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\]
+<p>\(\sigma_y\) aparece al pedir lo mismo para un tercer eje. Cumplen \([\sigma_i,\sigma_j]=2i\,\varepsilon_{ijk}\sigma_k\), que es justo la no conmutatividad que vimos en el experimento.</p>
+<div class="box">
+<p><b>Puente a computación:</b> \(X=\sigma_x\) es el NOT, \(Z=\sigma_z\) cambia la fase de \(|1\rangle\), \(H\) gira el aparato de \(z\) a \(x\), y <b>medir un qubit es un Stern–Gerlach en \(z\)</b>. Un campo magnético \(B\hat z\) hace precesar el spin: \(e^{-iHt/\hbar}=R_z(\omega t)\), con \(H=\tfrac{\hbar\omega}{2}\sigma_z\). Las compuertas de un qubit son precesiones de spin.</p>
+<p><b>Detalle que usarás:</b> \(R_n(2\pi)=-I\). Un spinor necesita 720° para volver a sí mismo. Ese signo es una fase global que no se ve, pero en una compuerta <i>controlada</i> sí se ve, y es la razón de que la convención de signo de \(Q\) importe en QPE.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band sec" id="iones"><div class="wrap">
+<h2>2 · "Trampa de iones" significa dos cosas, y tu proyecto usa la segunda</h2>
+<div class="two">
+<div>
+<p><b>En física nuclear</b>, las trampas de <b>Penning</b> (campo magnético fuerte más un potencial eléctrico cuadrupolar) atrapan iones de núcleos exóticos para medir su masa con precisión relativa de \(10^{-8}\) a \(10^{-9}\). De la masa sale la energía de ligadura \(B=(Zm_p+Nm_n-M)c^2\). Ejemplos son ISOLTRAP (CERN-ISOLDE), JYFLTRAP (Jyväskylä) y TITAN (TRIUMF). Ahí la trampa es un instrumento de medición, no un computador.</p>
+<p><b>En computación cuántica</b>, las trampas de <b>Paul</b> usan campos de radiofrecuencia. El teorema de Earnshaw prohíbe atrapar una carga con campos electrostáticos solos, y por eso se usan campos oscilantes. Con ellos se forma una cadena de iones (\(^{171}\)Yb\(^+\), \(^{40}\)Ca\(^+\), Ba\(^+\)…) en la que cada ion es un qubit. Así funcionan las máquinas de Quantinuum e IonQ. Es la física de confinar cargas en ambos casos, con propósitos distintos.</p>
+<h3>Cómo un ion se vuelve qubit, en lenguaje de Pauli</h3>
+<ol>
+<li><b>Qubit:</b> dos niveles internos del ion. En \(^{171}\)Yb\(^+\) son dos niveles hiperfinos separados ≈12.6 GHz, muy estables y con coherencia de segundos o más.</li>
+<li><b>Compuertas de 1 qubit:</b> un láser o una microonda resonante da, en el marco rotante, \(H=\tfrac{\hbar\Omega}{2}(\cos\varphi\,\sigma_x+\sin\varphi\,\sigma_y)\). Aplicarlo un tiempo \(t\) es una rotación de ángulo \(\Omega t\). Si partes de \(|0\rangle\), \(P_1(t)=\sin^2(\Omega t/2)\): son las <b>oscilaciones de Rabi</b>. Las rotaciones en \(z\) son "virtuales" (se hacen cambiando la fase del láser).</li>
+<li><b>Compuertas de 2 qubits:</b> los iones comparten modos de vibración (fonones), que sirven de "bus". La compuerta de Mølmer–Sørensen genera \(e^{-i\chi\,\sigma_x\otimes\sigma_x}\). Con \(\chi=\pi/4\) entrelaza al máximo y, junto con rotaciones de un qubit, equivale a un CNOT.</li>
+<li><b>Lectura:</b> un láser hace fluorescer solo a uno de los dos estados (brillante u oscuro). Es una medición proyectiva en \(z\): un Stern–Gerlach óptico.</li>
+</ol>
+</div>
+<div>
+<div class="scroll"><table>
+<tr><th>Propiedad</th><th>Orden de magnitud</th><th>Qué implica para QAE</th></tr>
+<tr><td>Fidelidad de 2 qubits</td><td>≈99.5–99.9 %</td><td>Es el error dominante</td></tr>
+<tr><td>Fidelidad de 1 qubit</td><td>≳99.99 %</td><td>Casi gratis</td></tr>
+<tr><td>Coherencia (hiperfino)</td><td>segundos o más</td><td>No suele ser el límite</td></tr>
+<tr><td>Tiempo de compuerta de 2 qubits</td><td>decenas a cientos de µs</td><td>Los circuitos profundos son lentos</td></tr>
+<tr><td>Conectividad</td><td>todos con todos</td><td>No hacen falta SWAPs</td></tr>
+</table></div>
+<p class="cap">Cifras aproximadas de máquinas comerciales recientes; varían según el equipo y el año.</p>
+<div class="key">
+<p><b>Por qué importa para el proyecto:</b> QPE necesita \(M-1\) aplicaciones de \(Q\) controlado, y cada una cuesta varias compuertas de 2 qubits. Con un error \(p=0.5\%\) por compuerta y \(G=1000\) compuertas, la probabilidad de que no ocurra ningún error es \((1-p)^G\approx e^{-5}\approx 0.7\%\). Por eso Lal et al. (arXiv:2609.25992) ven un <b>piso de error</b> de \((2\text{–}5)\times10^{-2}\) en hardware IonQ. Tu aporte de la semana 4 es medir ese piso en el problema nuclear.</p>
+</div>
+<p><b>Conexión bonita:</b> después de \(k\) iteraciones de Grover, la probabilidad del estado "bueno" es \(\sin^2((2k+1)\theta)\). Es una <b>oscilación de Rabi</b> muestreada en tiempos discretos. Estimar \(a\) es estimar una frecuencia de Rabi, que es exactamente lo que los físicos de iones hacen en espectroscopía y relojes atómicos. MLAE (la variante de la semana 4) mide esa curva en varios \(k\) y ajusta \(\theta\).</p>
+</div>
+</div>
+</div></section>
+
+<section class="band sec" id="mc"><div class="wrap two">
+<div>
+<h2>3 · Monte Carlo cambia una integral por un promedio, y su error baja solo como \(1/\sqrt N\)</h2>
+<p><b>En qué se basa.</b> Toda cantidad que quieras calcular se escribe como un valor esperado:</p>
+\[I=\int f(x)\,p(x)\,dx=\mathbb E_p[f(X)]\approx \hat I_N=\frac1N\sum_{i=1}^N f(X_i),\qquad X_i\sim p.\]
+<p>Dos teoremas lo sostienen todo:</p>
+<ul>
+<li><b>Ley de los grandes números:</b> \(\hat I_N\to I\) cuando \(N\to\infty\).</li>
+<li><b>Teorema del límite central:</b> el error es aproximadamente gaussiano, con desviación \(\sigma_f/\sqrt N\).</li>
+</ul>
+<p><b>Lo más importante:</b> el error \(\propto 1/\sqrt N\) <i>no depende de la dimensión</i> del problema. Esa es la razón de que Monte Carlo domine en transporte de neutrones, donde cada partícula tiene posición, dirección, energía y una historia de colisiones. Nació justamente ahí (Ulam, von Neumann y Metropolis, en la difusión de neutrones de los años 40). Hoy lo usan códigos como MCNP, OpenMC y Serpent. El precio es que <b>10 veces más precisión cuesta 100 veces más muestras</b>.</p>
+</div>
+<div>
+<div class="box">
+<p><b>El caso que conecta con QAE: Bernoulli.</b> Si \(f(x)\in[0,1]\), toda estimación se reduce a la probabilidad de un evento sí/no, \(a\). Cada muestra es una moneda cargada, y</p>
+\[\hat a=\frac{\#\text{éxitos}}{N},\qquad \sigma_{\hat a}=\sqrt{\frac{a(1-a)}{N}}.\]
+<p>QAE resuelve <i>exactamente</i> este problema, pero con una moneda cuántica: en vez de lanzarla \(N\) veces, gira su estado de forma coherente.</p>
+</div>
+<div class="scroll" style="margin-top:16px"><table>
+<tr><th>Error objetivo \(\varepsilon\), con \(a=0.5\)</th><th>Monte Carlo \(N\)</th><th>QAE, llamadas \(\approx\pi/\varepsilon\)</th></tr>
+<tr><td>\(10^{-2}\)</td><td>2 500</td><td>≈ 314 (\(m=9\))</td></tr>
+<tr><td>\(10^{-3}\)</td><td>250 000</td><td>≈ 3 142 (\(m=12\))</td></tr>
+<tr><td>\(10^{-4}\)</td><td>25 000 000</td><td>≈ 31 416 (\(m=15\))</td></tr>
+</table></div>
+<p class="cap">El ejemplo nuclear del paper: la integral de resonancia del U-238 bajo un espectro \(1/E\). Con la letargia \(u=\ln(E_0/E)\) se tiene \(dE/E=du\), así que la integral \(\int\sigma_\gamma(E)\,dE/E\) se vuelve un promedio de \(\sigma_\gamma\) en \(u\) uniforme: un Monte Carlo de libro. El paper integra una sola resonancia de Breit–Wigner (6.67 eV, \(\sigma_{a,\max}=21\,600\) b) entre \(E_0\pm10\Gamma\), y su valor de referencia es 120.69 b.</p>
+</div>
+</div></section>
+
+<section class="band sec" id="qpe"><div class="wrap">
+<h2>4 · QPE convierte una fase que gira en un número binario</h2>
+<div class="two">
+<div>
+<p><b>El problema.</b> Tienes un unitario \(U\) y un autovector suyo, \(U|u\rangle=e^{2\pi i\varphi}|u\rangle\), y quieres \(\varphi\in[0,1)\).</p>
+<h3>Paso 1 · Kickback de fase: la fase salta al qubit de control</h3>
+<p>Pon el control en \(|+\rangle\) y el objetivo en \(|u\rangle\), y aplica \(U\) controlado:</p>
+\[\tfrac{1}{\sqrt2}(|0\rangle+|1\rangle)|u\rangle\;\longmapsto\;\tfrac{1}{\sqrt2}\left(|0\rangle+e^{2\pi i\varphi}|1\rangle\right)|u\rangle.\]
+<p>El objetivo no cambia y la fase quedó en el control. En lenguaje de Pauli, el control hizo una precesión \(R_z(2\pi\varphi)\) en el ecuador de la esfera de Bloch. Si ahora mides en \(x\), obtienes \(P(+)=\cos^2(\pi\varphi)\). Eso es un <b>interferómetro de Ramsey</b>, el mismo de los relojes de iones.</p>
+<h3>Paso 2 · Potencias de \(U\): amplificar la fase</h3>
+<p>Un solo qubit solo da \(\cos^2(\pi\varphi)\), y precisarlo requiere repetir muchas veces (eso es Monte Carlo otra vez). QPE usa \(m\) qubits de control, y el qubit \(j\) controla \(U^{2^j}\), así que adquiere la fase \(2\pi\,2^j\varphi\). Si \(\varphi=0.\varphi_1\varphi_2\ldots\varphi_m\) en binario, multiplicar por \(2^j\) corre la coma: el qubit con \(U^{2^{m-1}}\) "ve" solo el último bit, y así sucesivamente. El registro queda en</p>
+\[\frac{1}{\sqrt M}\sum_{y=0}^{M-1}e^{2\pi i\varphi y}|y\rangle,\qquad M=2^m,\]
+<p>que es una onda de Fourier con frecuencia \(\varphi\).</p>
+<h3>Paso 3 · QFT inversa: leer la frecuencia</h3>
+<p>La QFT\(^\dagger\) convierte esa onda en el número \(|y\rangle=|M\varphi\rangle\). Si \(M\varphi\) no es entero, la probabilidad se reparte alrededor del valor correcto:</p>
+\[P(y)=\frac{\sin^2(\pi M\delta)}{M^2\sin^2(\pi\delta)},\qquad \delta=\varphi-\frac{y}{M}.\]
+<p>El entero más cercano aparece con probabilidad \(\ge 4/\pi^2\approx0.405\), y uno de los dos más cercanos con \(\ge 8/\pi^2\approx0.81\).</p>
+</div>
+<div>
+<div class="circ scroll" aria-label="Circuito de QPE">
+<svg viewBox="0 0 640 270" role="img">
+<g stroke="var(--ink)" stroke-width="1.4" fill="none">
+<line x1="60" y1="40" x2="600" y2="40"/><line x1="60" y1="90" x2="600" y2="90"/><line x1="60" y1="140" x2="600" y2="140"/>
+<line x1="60" y1="215" x2="600" y2="215"/><line x1="60" y1="223" x2="600" y2="223"/>
+</g>
+<g font-size="14">
+<text x="8" y="45">|0⟩</text><text x="8" y="95">|0⟩</text><text x="8" y="145">|0⟩</text><text x="8" y="224">|ψ⟩</text>
+</g>
+<g fill="var(--blue2)" stroke="var(--blue)" stroke-width="1.4">
+<rect x="80" y="26" width="30" height="28" rx="3"/><rect x="80" y="76" width="30" height="28" rx="3"/><rect x="80" y="126" width="30" height="28" rx="3"/>
+<rect x="140" y="200" width="60" height="38" rx="3"/><rect x="225" y="200" width="60" height="38" rx="3"/><rect x="310" y="200" width="60" height="38" rx="3"/>
+</g>
+<g font-size="15" text-anchor="middle">
+<text x="95" y="45">H</text><text x="95" y="95">H</text><text x="95" y="145">H</text>
+<text x="170" y="224">U</text><text x="255" y="224">U²</text><text x="340" y="224">U⁴</text>
+</g>
+<g stroke="var(--blue)" stroke-width="1.6"><line x1="170" y1="140" x2="170" y2="200"/><line x1="255" y1="90" x2="255" y2="200"/><line x1="340" y1="40" x2="340" y2="200"/></g>
+<g fill="var(--blue)"><circle cx="170" cy="140" r="5"/><circle cx="255" cy="90" r="5"/><circle cx="340" cy="40" r="5"/></g>
+<rect x="400" y="24" width="90" height="132" rx="4" fill="var(--red2)" stroke="var(--red)" stroke-width="1.4"/>
+<text x="445" y="95" text-anchor="middle" font-size="15">QFT†</text>
+<g fill="var(--panel)" stroke="var(--ink)" stroke-width="1.2">
+<rect x="520" y="26" width="34" height="28" rx="3"/><rect x="520" y="76" width="34" height="28" rx="3"/><rect x="520" y="126" width="34" height="28" rx="3"/>
+</g>
+<g stroke="var(--ink)" fill="none" stroke-width="1.2">
+<path d="M526 48 q11 -14 22 0"/><path d="M526 98 q11 -14 22 0"/><path d="M526 148 q11 -14 22 0"/>
+<line x1="537" y1="48" x2="547" y2="32"/><line x1="537" y1="98" x2="547" y2="82"/><line x1="537" y1="148" x2="547" y2="132"/>
+</g>
+<text x="612" y="95" font-size="14">y</text>
+<text x="170" y="262" text-anchor="middle" font-size="13">fase 2πφ</text>
+<text x="255" y="262" text-anchor="middle" font-size="13">2π·2φ</text>
+<text x="340" y="262" text-anchor="middle" font-size="13">2π·4φ</text>
+</svg>
+</div>
+<p class="cap">QPE con \(m=3\). Cada control recibe la fase multiplicada por una potencia de 2, y la QFT\(^\dagger\) la convierte en el número binario \(y\approx M\varphi\). Costo total: \(1+2+4=M-1\) usos de \(U\).</p>
+
+<h3>Caso de prueba conocido: la compuerta \(T\)</h3>
+<p>\(T=\mathrm{diag}(1,e^{i\pi/4})\) y \(T|1\rangle=e^{2\pi i\cdot\frac18}|1\rangle\), así que \(\varphi=1/8=0.001_2\). Con \(m=3\), QPE da \(y=1\) con probabilidad 1. Es la primera prueba que debe pasar tu código.</p>
+
+<h3>Relación con un Hamiltoniano</h3>
+<p>Si \(U=e^{-iHt/\hbar}\), sus autovalores son \(e^{-iE_kt/\hbar}\): <b>QPE mide energías</b>. Para un spin en un campo, \(H=\tfrac{\hbar\omega}{2}\sigma_z\), el estado \(|1\rangle\) da \(\varphi=\omega t/4\pi\) (mod 1). Dos implicaciones:</p>
+<ul>
+<li><b>Resolución:</b> \(\Delta E\approx 2\pi\hbar/(Mt)\). La precisión la fija el tiempo total de evolución coherente \(Mt\). Es la relación tiempo-energía.</li>
+<li><b>Aliasing:</b> \(t\) debe ser suficientemente pequeño para que la fase no dé más de una vuelta en el rango de energías que te interesa.</li>
+</ul>
+<p>Así se calcularían espectros nucleares en un computador tolerante a fallos: QPE sobre \(e^{-iH_{\text{nuclear}}t}\).</p>
+</div>
+</div>
+<div class="key"><p><b>La implicación central:</b> repetir mediciones independientes da error \(\propto 1/\sqrt{T}\) (límite cuántico estándar o "shot noise"), mientras que acumular la fase coherentemente durante \(T\) usos da error \(\propto 1/T\) (<b>límite de Heisenberg</b>). La ventaja cuadrática de QAE sobre Monte Carlo es exactamente esta diferencia.</p></div>
+</div></section>
+
+<section class="band sec" id="qae"><div class="wrap">
+<h2>5 · QAE: el operador de Grover es una rotación y QPE lee su ángulo</h2>
+<div class="two">
+<div>
+<h3>El planteamiento</h3>
+<p>Un circuito \(A\) codifica el problema de Monte Carlo en la amplitud de un qubit auxiliar:</p>
+\[A|0\rangle_n|0\rangle=\sqrt{1-a}\,|\psi_0\rangle|0\rangle+\sqrt a\,|\psi_1\rangle|1\rangle,\qquad a=\sin^2\theta.\]
+<p>Medir el auxiliar es lanzar la moneda de Monte Carlo una vez. QAE no lo mide: construye</p>
+\[Q=A\,S_0\,A^\dagger\,S_\chi,\quad S_\chi=I-2\,\Pi_{\text{bueno}},\quad S_0=I-2|0\rangle\langle0|.\]
+<p>\(S_\chi\) refleja respecto al estado "malo" y \(A S_0 A^\dagger\) refleja respecto al estado inicial. <b>Dos reflexiones forman una rotación</b> de ángulo \(2\theta\) en el plano \(\{|\psi_0\rangle|0\rangle,\ |\psi_1\rangle|1\rangle\}\).</p>
+<p class="soft">Ojo con el signo. Esta es la convención del paper: sin signo menos delante, así que \(Q\) es <i>menos</i> una rotación y sus autovalores son \(-e^{\pm2i\theta}\). Ese \(-1\) es una fase global, pero QPE la ve: corre los picos media vuelta, a \(\varphi_\pm=\tfrac12\pm\theta/\pi\). Brassard et al. usan \(Q=-AS_0A^\dagger S_\chi\) y obtienen picos en \(\pm\theta/\pi\). Las dos convenciones funcionan si decodificas con la fórmula correspondiente.</p>
+
+<h3>Cuenta completa con un qubit (solo Pauli)</h3>
+<p>Toma \(A=R_y(2\theta)\), de modo que \(A|0\rangle=\cos\theta|0\rangle+\sin\theta|1\rangle\) y \(a=\sin^2\theta\). El estado bueno es \(|1\rangle\), así que \(S_\chi=I-2|1\rangle\langle1|=Z\) y \(S_0=I-2|0\rangle\langle0|=-Z\). Entonces</p>
+\[Q=-R_y(2\theta)\,Z\,R_y(-2\theta)\,Z.\]
+<p>Como \(ZYZ=-Y\) (los Pauli anticonmutan), \(Z\,R_y(\phi)\,Z=R_y(-\phi)\). Por lo tanto</p>
+\[Q=-R_y(2\theta)\,R_y(2\theta)=-R_y(4\theta)=-e^{-i\,2\theta\,\sigma_y}.\]
+<p><b>Es decir, salvo un signo global, \(Q\) es la evolución temporal de un Hamiltoniano efectivo \(H_{\text{ef}}=2\theta\,\sigma_y\) durante un paso de tiempo.</b> Sus autovalores son \(-e^{\mp 2i\theta}\) (autovectores \(|{\pm i}\rangle\) de \(\sigma_y\)), así que las fases son \(\varphi=\tfrac12\mp\theta/\pi\). El estado inicial \(A|0\rangle\) tiene peso \(1/2\) en cada autovector. Por eso la figura de arriba tiene dos picos de igual altura, simétricos respecto a \(M/2\).</p>
+</div>
+<div>
+<h3>El algoritmo y su error</h3>
+<ol>
+<li>Prepara \(A|0\rangle\) en el registro objetivo y \(m\) qubits de conteo en \(|+\rangle\).</li>
+<li>Aplica QPE con \(U=Q\): \(Q^{2^j}\) controlado por el qubit \(j\).</li>
+<li>Mide \(y\) y estima \(\tilde\theta=\pi\,|y/M-\tfrac12|\), \(\tilde a=\sin^2\tilde\theta\) (ec. 2 del paper). Los dos picos dan el mismo valor, porque son simétricos respecto a \(M/2\).</li>
+</ol>
+<p>Brassard, Høyer, Mosca y Tapp (2002) prueban que, con probabilidad \(\ge 8/\pi^2\),</p>
+\[|\tilde a-a|\le\frac{2\pi\sqrt{a(1-a)}}{M}+\frac{\pi^2}{M^2},\]
+<p>usando \(M-1\) llamadas a \(Q\). Compáralo con \(\sqrt{a(1-a)/N}\) de Monte Carlo: en cuadrados, \(1/T^2\) frente a \(1/N\), justo lo que reporta el paper.</p>
+
+<div class="box">
+<p><b>Ejemplos verificados numéricamente</b> (simulación exacta de vector de estado):</p>
+<ul>
+<li>\(\theta=\pi/8\) (\(a\approx0.1464\)), \(m=3\): \(y=3\) o \(y=5\), cada uno con probabilidad 0.5. \(\tilde a\) es exacto porque \(\theta/\pi=1/8\) cabe en 3 bits.</li>
+<li>\(\theta=\pi/4\) (\(a=0.5\)), \(m=3\): \(y=2\) o \(6\), exacto.</li>
+<li>\(a=0.3\), \(m=5\): \(y=10\) o \(22\), con probabilidad 0.485 cada uno. \(\tilde a=0.3087\), error 0.0087, dentro de la cota (≈0.10).</li>
+</ul>
+</div>
+
+<h3>El caso nuclear de juguete (confirmado en el paper)</h3>
+<p>2 qubits de sistema codifican \(\nu=0,\dots,3\) en binario (q1 MSB, q0 LSB). Un árbol binario de \(R_y\) carga la distribución nivel por nivel:</p>
+<ul>
+<li>\(R_y(\theta_1)\) en q1 fija \(P(q_1{=}1)=P(2)+P(3)=0.7\), con \(\theta_1=2\arcsin\sqrt{0.7}\approx1.982\).</li>
+<li>Dos \(R_y\) controladas en q0 fijan las condicionales: \(2/3\) si q1=0 (\(\theta_{01}\approx1.911\)) y \(4/7\) si q1=1 (\(\theta_{11}\approx1.714\)).</li>
+<li>Resultado: \(\sum_\nu\sqrt{P(\nu)}\,|\nu\rangle\) con \(P=(0.1,\,0.2,\,0.3,\,0.4)\) y \(\bar\nu=2.0\).</li>
+</ul>
+<p>Las \(P(\nu)\) se deducen de los tres cocientes; verifícalas con la tabla del paper. <b>Predicción para tu replicación</b>, si \(a=\bar\nu/\nu_{\max}=2/3\) y la QPE usa 4 qubits (\(M=16\)): \(M(\tfrac12\mp\theta/\pi)\approx3.13\) y \(12.87\), así que debe salir \(y=3\) o \(y=13\), con probabilidad 0.47 cada uno, \(\tilde a=\sin^2(5\pi/16)\approx0.691\) y \(\tilde{\bar\nu}\approx2.07\). Si tu histograma tiene esos picos, el circuito está bien.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band sec" id="limites"><div class="wrap two">
+<div>
+<h2>6 · La ventaja cuenta llamadas al oráculo, no tiempo de reloj</h2>
+<ul>
+<li><b>Preparar \(A\) cuesta.</b> Cargar una distribución arbitraria en amplitudes puede costar tanto como lo que ahorras. Por eso el paper trata el U-238 con la descomposición espectral exacta de \(Q\) en lugar del circuito completo de compuertas.</li>
+<li><b>Profundidad \(\sim M\).</b> QPE canónica pide circuitos de profundidad proporcional a \(1/\varepsilon\), y el ruido los destruye (sección 2).</li>
+<li><b>Variantes sin QFT:</b> MLAE e IQAE usan varios circuitos cortos \(Q^k A|0\rangle\) y post-procesamiento clásico. Conservan casi toda la ventaja en el caso ideal. Lal et al. reportan un exponente \(N^{-0.88}\) sin ruido y un piso de error con ruido.</li>
+</ul>
+<h3>Cómo simula el paper la QPE sin compuertas</h3>
+<p>Diagonalizan \(Q\) una sola vez: \(Q=\sum_k e^{i\lambda_k}|v_k\rangle\langle v_k|\), y escriben el estado inicial como \(A|0\rangle=\sum_k c_k|v_k\rangle\). La amplitud del resultado \(y\) es</p>
+\[\frac1M\sum_{t=0}^{M-1}e^{-2\pi i\,ty/M}\,Q^t A|0\rangle=\sum_k c_k\,|v_k\rangle\,\frac1M\sum_{t=0}^{M-1}e^{\,it(\lambda_k-2\pi y/M)}.\]
+<ul>
+<li>El "producto matricial por lotes" calcula \(Q^tA|0\rangle=V\,\mathrm{diag}(e^{i\lambda t})\,V^\dagger A|0\rangle\) para todos los \(t\) a la vez.</li>
+<li>La suma sobre \(t\) es una DFT, así que la FFT da todos los \(y\) de una vez.</li>
+<li>Resultado: \(P(y)=\sum_k|c_k|^2\,F_M(\lambda_k/2\pi-y/M)\), con \(F_M\) el núcleo de la sección 4. Es la misma fórmula que dibuja la figura de arriba.</li>
+</ul>
+<p>Es idéntico al circuito <b>ideal</b>, pero no admite ruido. Para el aporte de la semana 4 necesitas el circuito real de Qiskit, que en el caso de juguete es pequeño: 4 qubits de conteo más 2 de sistema.</p>
+</div>
+<div class="box">
+<p><b>Qué preguntará el jurado y cómo responder:</b></p>
+<p>"¿Dónde está la ventaja?" En que QPE acumula fase coherentemente (límite de Heisenberg) en vez de promediar lanzamientos independientes.</p>
+<p>"¿Es útil hoy?" No en hardware ruidoso a gran escala: el piso de ruido aparece antes de que \(1/M\) le gane a \(1/\sqrt N\). Cuantificarlo es tu aporte.</p>
+<p>"¿Qué tiene de nuclear?" Las cantidades: \(\bar\nu\) y la integral de resonancia son entradas reales del cálculo de reactores, y hoy se calculan con Monte Carlo.</p>
+</div>
+</div></section>
+
+<section class="band" id="semana"><div class="wrap two">
+<div>
+<h2>7 · Semana 1: cerrar el modelo y las dudas antes de programar</h2>
+<ol>
+<li>Lee el paper completo con esta guía al lado.</li>
+<li>Todas las dudas quedaron resueltas con el texto completo (derecha). La replicación está en el repositorio del proyecto.</li>
+<li>Reproduce la figura más simple: el histograma de QPE del caso de juguete o la curva de error frente a llamadas.</li>
+<li>Escribe la nota de una página: modelo, parámetros y dudas.</li>
+<li>Criterio de paso: explicar sin mirar por qué \(Q\) es una rotación y por qué QPE devuelve \(\theta\).</li>
+<li>Instala el entorno para la semana 2: <code>pip install qiskit qiskit-aer numpy matplotlib</code>. En este equipo todavía no están instalados.</li>
+</ol>
+</div>
+<div class="box">
+<p><b>Dudas resueltas (leídas en el paper)</b></p>
+<ul>
+<li><b>Caso de juguete:</b> 2 qubits de sistema con un árbol binario de \(R_y\) (\(\theta_1\approx1.982\), \(\theta_{01}\approx1.911\), \(\theta_{11}\approx1.714\)) y un registro de QPE de 4 qubits.</li>
+<li><b>Signo de \(Q\):</b> \(Q=AS_0A^\dagger S_\chi\) con \(S_0=I-2|0\rangle\langle0|\), sin signo menos delante. Los autovalores son \(-e^{\pm2i\theta}\), así que los picos aparecen en \(\tfrac12\pm\theta/\pi\) y se decodifica con \(\hat\theta=\pi|y/M-\tfrac12|\).</li>
+<li><b>U-238:</b> una resonancia de Breit–Wigner, \(\sigma_{a,\max}=21\,600\) b, integrada en \(E_0\pm10\Gamma\).</li>
+<li><b>Simulación:</b> descomposición espectral de \(Q\) más FFT (sección 6).</li>
+<li><b>Referencia:</b> 120.69 b, con un error de ≈0.03 % para \(m=14\).</li>
+</ul>
+<p><b>Comprobación propia:</b> con \(E_0=6.674\) eV y \(\Gamma\approx24.5\) meV (cercano a \(\Gamma_\gamma+\Gamma_n\) de esta resonancia) la integral da 120.60 b. Con \(\Gamma=24.0\) meV da 118.1 b y con 25.0 meV da 123.1 b. El resultado es casi proporcional a \(\Gamma\), así que usa el valor exacto del paper.</p>
+<p><b>El 0.03 % es razonable:</b> si normalizan \(a=\mathrm{RI}/(\sigma_{\max}\Delta u)\approx0.076\), la cota de la sección 5 con \(M=2^{14}\) da ≈0.13 % de error relativo. La cota es el peor caso, así que un error menor es esperable.</p>
+<p><b>Resuelto con el texto completo:</b></p>
+<ul>
+<li>Juguete: \(f(\nu)=\nu/3\), un auxiliar aparte (3 qubits de sistema en total), rotaciones \(\alpha_\nu=2\arcsin\sqrt{\nu/3}\) y 8192 disparos por \(m\).</li>
+<li>U-238: \(E_0=6.674\) eV, \(\Gamma=0.02452\) eV, sin factor \(1/v\); 256 bins uniformes en energía (8 qubits) con \(P\propto1/E\); \(I_R=\mu\,C_{\rm phys}\).</li>
+<li>Discrepancia encontrada: con esas fórmulas sale \(\mu=0.07601\) y \(C_{\rm phys}=1587.9\) b, aunque el paper imprime 0.07648 y 1578 b. El producto, 120.69 b, coincide.</li>
+</ul>
+</div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+  try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],output:'mathml',throwOnError:false})}catch(e){}
+  const fig=document.getElementById('fig'),ia=document.getElementById('ia'),im=document.getElementById('im');
+  const $=id=>document.getElementById(id);
+  const fejer=(d,M)=>{const s=Math.sin(Math.PI*d);return Math.abs(s)<1e-12?1:Math.sin(Math.PI*M*d)**2/(M*M*s*s)};
+  const fmt=(x,n)=>x.toFixed(n);
+  const draw=()=>{
+    const a=+ia.value,m=+im.value,M=2**m,th=Math.asin(Math.sqrt(a)),ph=th/Math.PI;
+    $('oa').textContent=fmt(a,2);$('om').textContent=m;
+    const P=[];for(let y=0;y<M;y++)P.push(0.5*fejer(0.5-ph-y/M,M)+0.5*fejer(0.5+ph-y/M,M));
+    let best=0;for(let y=1;y<M;y++)if(P[y]>P[best]+1e-12)best=y;
+    const est=Math.sin(Math.PI*Math.abs(best/M-0.5))**2;
+    $('nEst').textContent=fmt(est,4);$('nErr').textContent=fmt(Math.abs(est-a),4);
+    const twin=(M-best)%M;
+    $('nP').textContent=fmt((twin===best?1:2)*P[best],3)+' (los dos picos)';
+    $('nM').textContent=(M-1).toLocaleString('es');
+    $('nB').textContent='≤ '+fmt(2*Math.PI*Math.sqrt(a*(1-a))/M+Math.PI**2/M**2,4);
+    $('nMC').textContent='≈ '+fmt(Math.sqrt(a*(1-a)/(M-1)),4);
+    const W=fig.clientWidth,H=fig.clientHeight,L=44,R=14,T=34,B=44,pw=W-L-R,ph2=H-T-B;
+    const bw=pw/M,maxP=Math.max(...P,0.01),sy=v=>T+ph2*(1-v/Math.max(0.55,maxP));
+    let s='';
+    [0,0.25,0.5].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${sy(v)+4}" text-anchor="end">${v}</text>`});
+    for(let y=0;y<M;y++){const pk=(y===best||y===twin);s+=`<rect x="${L+y*bw+bw*0.12}" y="${sy(P[y])}" width="${Math.max(1,bw*0.76)}" height="${Math.max(0,T+ph2-sy(P[y]))}" fill="${pk?'var(--red)':'var(--blue)'}" opacity="${pk?1:0.55}"/>`}
+    [0.5-ph,0.5+ph].forEach(f=>{const x=L+f*M*bw+bw/2;s+=`<line x1="${x}" x2="${x}" y1="${T-6}" y2="${T+ph2}" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".6"/>`});
+    const step=Math.ceil(M/Math.max(4,Math.floor(pw/42)));
+    for(let y=0;y<M;y+=step)s+=`<text x="${L+y*bw+bw/2}" y="${T+ph2+18}" text-anchor="middle">${y}</text>`;
+    s+=`<text x="${L+pw/2}" y="${H-8}" text-anchor="middle">resultado medido y (de 0 a M−1 = ${M-1})</text>`;
+    s+=`<text x="${L}" y="20">P(y)</text>`;
+    const xl=L+(0.5-ph)*M*bw+bw/2;s+=`<text x="${Math.min(xl+8,W-170)}" y="${T+8}" style="fill:var(--ink)">M(½−θ/π) = ${fmt(M*(0.5-ph),2)}</text>`;
+    fig.innerHTML=`<svg role="img" aria-label="P(y)">${s}</svg>`;
+  };
+  ia.addEventListener('input',draw);im.addEventListener('input',draw);
+  const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
